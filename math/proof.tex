@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\title{Auction Strategies for Second-price}
+\author{}
+\date{}
+\maketitle
+
+\section*{Vickrey Auction}
+
+\section*{Setup}
+
+Consider a single-item Vickrey auction with $n$ bidders.
+
+Let:
+\begin{itemize}
+    \item $v_i$ be bidder $i$'s true valuation,
+    \item $b_i$ be bidder $i$'s submitted bid,
+    \item $m = \max_{j \neq i} b_j$ be the highest bid submitted by the other bidders.
+\end{itemize}
+
+The bidder with the highest bid wins the item and pays the second-highest bid.
+
+Bidder $i$'s utility is
+
+\[
+u_i =
+\begin{cases}
+v_i - m, & \text{if } b_i > m,\\
+0, & \text{if } b_i < m.
+\end{cases}
+\]
+
+(Ties are broken according to a fixed rule)
+
+
+\begin{theorem}
+	In a Vickrey auction, bidding one's true valuation,
+	\[
+	b_i = v_i,
+	\]
+	is a weakly dominant strategy.
+\end{theorem}
+
+\begin{proof}
+
+	\textbf{Case 1: $v_i \ge m$}
+
+	If bidder $i$, bids truthfully, then $b_i = v_i \ge m$, so bidder $i$ wins and obtains
+
+	\[
+	u_i = v_i - m \ge 0
+	\]
+
+	Now we consider any deviation.
+
+	\begin{itemize}
+		\item If the deviation still wins, the payment remains $m$, so the utility is unchaged.
+		\item If the deviation causes the bidder $i$ to lose, the utility becomes $0 \le v_i - m$
+	\end{itemize}
+
+	Hence no deviation yields strictly higher utility
+
+	\textbf{Case 2: $v_i < m$.}
+
+	If bidder $i$, bids truthfully, then $b_i = v_i < m$, so bidder $i$ loses and obtains $u_i = 0$
+
+	Now consider any deviation.
+
+	\begin{itemize}
+		\item If the deviation still loses, utility remains $0$
+		\item If the deviation causes bidder $i$ to win, then since $b_i > m$ and $v_i < m$, $u_i = v_i - m < 0$ 
+	\end{itemize}
+
+	Therefore no deviation yields strictly higher utility
+
+	\medskip
+
+	Since truthful bidding yields the highest possible utility in each case, it is a weakly dominant strategy (weakly since it gives utility at least as high as every other strategy).
+
+\end{proof}
+
+\end{document}
